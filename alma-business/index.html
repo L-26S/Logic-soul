@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0D1B2A">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>ALMA Business | Logic | Soul</title>
+<meta name="description" content="Bereite schwierige Führungsgespräche vor. Probiere einen fiktiven Führungsfall mit ALMA Business aus.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&amp;family=DM+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --navy: #0D1B2A;
+  --navy-mid: #162336;
+  --gold: #C5A059;
+  --gold-light: #d4b472;
+  --gold-border: rgba(197,160,89,.32);
+  --canvas: #F2F0ED;
+  --paper: #FAFAF8;
+  --line: rgba(13,27,42,.12);
+  --muted: rgba(13,27,42,.72);
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans: 'DM Sans', 'Segoe UI', sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--canvas); color: var(--navy); font: 1rem/1.65 var(--sans); }
+a { color: inherit; }
+button { font: inherit; }
+:focus-visible { outline: 3px solid #806124; outline-offset: 4px; }
+[hidden] { display: none !important; }
+.wrap { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
+header { background: var(--navy); color: var(--paper); border-bottom: 1px solid var(--gold-border); }
+.nav { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.brand { color: var(--gold-light); font: 400 1.25rem var(--serif); text-decoration: none; }
+.nav-links { display: flex; gap: clamp(14px, 3vw, 35px); }
+.nav-links a { text-decoration: none; font-size: .73rem; letter-spacing: .13em; text-transform: uppercase; }
+.nav-links a:hover { color: var(--gold-light); }
+header :focus-visible, .hero :focus-visible { outline-color: var(--gold-light); }
+
+.hero { background: var(--navy); color: var(--paper); text-align: center; padding: clamp(66px, 10vw, 142px) 0; }
+.hero-inner { max-width: 780px; }
+.kicker { margin: 0 0 18px; color: var(--gold-light); font-size: .69rem; letter-spacing: .28em; text-transform: uppercase; }
+h1, h2 { font-family: var(--serif); font-weight: 400; line-height: 1.15; overflow-wrap: anywhere; }
+h1 { margin: 0 auto 21px; font-size: clamp(2.35rem, 5.3vw, 4.1rem); max-width: 20ch; }
+.lead { color: #d0d5da; margin: 0 auto 29px; max-width: 55ch; }
+.cta { display: inline-flex; gap: 14px; align-items: center; padding: .9rem 1.6rem; background: var(--gold); color: var(--navy); text-decoration: none; font-size: .73rem; font-weight: 500; letter-spacing: .15em; text-transform: uppercase; }
+.cta:hover { background: var(--gold-light); }
+
+.demo { max-width: 780px; margin-block: clamp(35px, 6vw, 80px); border: 1px solid var(--line); background: white; scroll-margin-top: 20px; }
+.case { padding: clamp(20px, 4vw, 40px); border-top: 3px solid var(--gold); background: var(--paper); }
+.case .kicker { color: #806124; margin-bottom: 10px; }
+.case h2 { font-size: clamp(1.95rem, 4.4vw, 3.2rem); margin: 0 0 13px; }
+.case p:last-child { margin: 0; color: var(--muted); }
+.exercise { padding: clamp(20px, 4vw, 40px); }
+.evidence { border-left: 2px solid var(--gold); background: var(--paper); padding: 10px 14px; margin-bottom: 22px; }
+.evidence summary { cursor: pointer; font-weight: 600; }
+.evidence ul { padding-left: 19px; margin: 9px 0 0; }
+.exercise h3 { margin: 0 0 11px; font-size: 1.04rem; }
+.choices { display: grid; gap: 8px; }
+.choice { display: flex; gap: 12px; align-items: baseline; text-align: left; color: var(--navy); background: white; border: 1px solid #aeb5bc; padding: 10px 13px; cursor: pointer; line-height: 1.45; }
+.choice:hover, .choice[aria-pressed=true] { border-color: #806124; background: #F5EDD8; }
+.letter { color: #806124; font-weight: 600; }
+.reaction { margin-top: 20px; border-left: 2px solid var(--gold); background: var(--paper); padding: 15px 17px; }
+.reaction blockquote { margin: 0 0 10px; font: 1.19rem/1.42 var(--serif); }
+.reaction p { margin: 0 0 10px; }
+.reset { cursor: pointer; border: none; background: none; color: var(--navy); text-decoration: underline; padding: 0; font-weight: 600; }
+
+.methods { border-block: 1px solid var(--line); background: var(--paper); padding-block: 52px; }
+.methods h2 { font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 24px; }
+.grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
+.grid article { background: white; border: 1px solid var(--line); border-top: 2px solid var(--gold); padding: 18px; }
+.grid h3 { margin: 0 0 6px; font: 1.2rem var(--serif); }
+.grid p { margin: 0; color: var(--muted); }
+footer { background: var(--navy); color: #e2e6e9; padding-block: 26px; font-size: .9rem; }
+footer a { color: var(--gold-light); }
+@media (max-width: 650px) {
+  .wrap { width: calc(100% - 32px); }
+  .grid { grid-template-columns: 1fr; }
+  .nav { flex-wrap: wrap; padding-block: 12px; row-gap: 6px; }
+  .nav-links { flex-wrap: wrap; }
+  .nav-links a { letter-spacing: .04em; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="/">Logic | Soul</a><nav class="nav-links" aria-label="Seitennavigation"><a href="#demo">Demo</a><a href="#methoden">Methoden</a><a href="/kontakt/">Erstgespräch anfragen</a></nav></div></header>
+<main>
+<section class="hero" aria-labelledby="headline">
+<div class="wrap hero-inner">
+<p class="kicker">ALMA Business · Für Führungskräfte</p>
+<h1 id="headline">Bereite schwierige Führungsgespräche vor.</h1>
+<p class="lead">Wenn im Meeting Druck entsteht oder Zuständigkeiten offenbleiben, hilft dir ALMA, die Lage zu sortieren. Kläre, was vereinbart wurde, übe deinen Einstieg und halte deinen nächsten Schritt privat fest.</p>
+<a class="cta" href="#demo">Führungsfall ausprobieren <span aria-hidden="true">↓</span></a>
+</div>
+</section>
+<article class="wrap demo" id="demo" aria-labelledby="case-title">
+<div class="case"><p class="kicker">Fiktiver Fall · ca. 3 Minuten</p><h2 id="case-title">Bis Freitag muss es raus</h2><p>Im Projektmeeting wird Freitag als Ziel genannt. Zwei Teams sollen beitragen. Wer die Freigabe erteilt, wurde im Meeting nicht besprochen. Danach schreibt ein Kollege: „Dann hast du die Freigabe doch übernommen, oder?“</p></div>
+<div class="exercise">
+<details class="evidence"><summary>Einordnung aus dem Meeting-Druck-Check</summary><ul><li><strong>Besprochen:</strong> Freitag wurde als Ziel genannt.</li><li><strong>Offen:</strong> Die Freigabe wurde im Meeting nicht besprochen.</li><li><strong>Annahme:</strong> Der Kollege vermutet, dass du die Freigabe übernommen hast.</li></ul></details>
+<h3 id="choice-heading">Wie eröffnest du das Gespräch?</h3>
+<div class="choices" role="group" aria-labelledby="choice-heading">
+<button class="choice" type="button" aria-pressed="false" data-option="accept"><span class="letter" aria-hidden="true">A</span><span>„Ich übernehme die Freigabe.“</span></button>
+<button class="choice" type="button" aria-pressed="false" data-option="challenge"><span class="letter" aria-hidden="true">B</span><span>„Wer hat gesagt, dass ich das mache?“</span></button>
+<button class="choice" type="button" aria-pressed="false" data-option="clarify"><span class="letter" aria-hidden="true">C</span><span>„Ich habe Freitag als Ziel verstanden. Wer gibt frei, und was soll ich bis dahin übernehmen?“</span></button>
+</div>
+<section class="reaction" aria-labelledby="reaction-heading" hidden>
+<h3 id="reaction-heading" tabindex="-1">So reagiert der Kollege</h3>
+<blockquote id="reply"></blockquote>
+<p id="feedback"></p>
+<button class="reset" type="button">Noch einmal versuchen</button>
+</section>
+</div>
+</article>
+<section class="methods" id="methoden" aria-labelledby="methods-title"><div class="wrap">
+<h2 id="methods-title">Methoden für deinen Führungsalltag</h2>
+<div class="grid">
+<article><h3>Meeting-Druck-Check</h3><p>Halte fest, was vereinbart wurde und welche Entscheidung noch offen ist.</p></article>
+<article><h3>Konfliktkompass</h3><p>Sortiere Rollen, Erwartungen, Absprachen und Kapazitäten, bevor du das Gespräch suchst.</p></article>
+<article><h3>Gesprächsübung</h3><p>Probiere einen Einstieg aus und bereite dich auf eine mögliche Reaktion vor.</p></article>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap">ALMA Business · <a href="/">Logic | Soul</a></div></footer>
+<script>
+const responses = {
+  accept: {
+    reply: '„Danke, dann sage ich den Teams, dass die Freigabe bei dir liegt.“',
+    feedback: 'Die Rückfrage ist schnell erledigt. Gleichzeitig entsteht eine Zusage, obwohl noch offen ist, wer entscheiden darf.'
+  },
+  challenge: {
+    reply: '„Keine Ahnung, so kam es bei mir an. Frag doch die Bereichsleitung.“',
+    feedback: 'Die Annahme wird hinterfragt. Die Formulierung lenkt das Gespräch darauf, von wem sie stammt. Die Freigabe bleibt offen.'
+  },
+  clarify: {
+    reply: '„Ich dachte, das liegt bei dir. Lass uns klären, wer entscheidet.“',
+    feedback: 'Du trennst das gemeinsame Ziel von der offenen Zuständigkeit. Ein möglicher nächster Schritt ist, die Freigabe mit der Bereichsleitung zu klären.'
+  }
+};
+
+const choices = [...document.querySelectorAll('.choice')];
+const reaction = document.querySelector('.reaction');
+const reactionHeading = document.querySelector('#reaction-heading');
+const reply = document.querySelector('#reply');
+const feedback = document.querySelector('#feedback');
+for (const choice of choices) {
+  choice.addEventListener('click', () => {
+    const response = responses[choice.dataset.option];
+    for (const button of choices) {
+      button.setAttribute('aria-pressed', String(button === choice));
+    }
+    reply.textContent = response.reply;
+    feedback.textContent = response.feedback;
+    reaction.hidden = false;
+    reactionHeading.focus();
+  });
+}
+
+document.querySelector('.reset').addEventListener('click', () => {
+  for (const choice of choices) choice.setAttribute('aria-pressed', 'false');
+  reaction.hidden = true;
+  choices[0].focus();
+});
+</script>
+</body>
+</html>
