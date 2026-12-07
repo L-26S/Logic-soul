@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0D1B2A">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <title>ALMA Business | Logic | Soul</title>
-<meta name="description" content="Bereite schwierige Führungsgespräche vor. Probiere einen fiktiven Führungsfall mit ALMA Business aus.">
+<meta name="description" content="Klar führen, wenn es schwierig wird. Probiere einen fiktiven Führungsfall mit ALMA Business aus.">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&amp;family=DM+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
 <style>
 :root {
@@ -47,6 +47,9 @@ h1 { margin: 0 auto 21px; font-size: clamp(2.35rem, 5.3vw, 4.1rem); max-width: 2
 .lead { color: #d0d5da; margin: 0 auto 29px; max-width: 55ch; }
 .cta { display: inline-flex; gap: 14px; align-items: center; padding: .9rem 1.6rem; background: var(--gold); color: var(--navy); text-decoration: none; font-size: .73rem; font-weight: 500; letter-spacing: .15em; text-transform: uppercase; }
 .cta:hover { background: var(--gold-light); }
+.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.cta-outline { border: 1px solid var(--gold-border); background: transparent; color: var(--paper); }
+.cta-outline:hover { background: var(--navy-mid); border-color: var(--gold); }
 
 .demo { max-width: 780px; margin-block: clamp(35px, 6vw, 80px); border: 1px solid var(--line); background: white; scroll-margin-top: 20px; }
 .case { padding: clamp(20px, 4vw, 40px); border-top: 3px solid var(--gold); background: var(--paper); }
@@ -73,11 +76,21 @@ h1 { margin: 0 auto 21px; font-size: clamp(2.35rem, 5.3vw, 4.1rem); max-width: 2
 .grid article { background: white; border: 1px solid var(--line); border-top: 2px solid var(--gold); padding: 18px; }
 .grid h3 { margin: 0 0 6px; font: 1.2rem var(--serif); }
 .grid p { margin: 0; color: var(--muted); }
+.follow-up { margin: 24px 0 0; padding: 18px 20px; border-left: 2px solid var(--gold); background: var(--canvas); }
+.follow-up h3 { margin: 0 0 5px; font: 1.2rem var(--serif); }
+.follow-up p { margin: 0; color: var(--muted); }
+.company { padding-block: clamp(42px, 7vw, 82px); }
+.company h2 { font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 18px; }
+.company p { max-width: 62ch; }
+.roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 24px 0; }
+.roles div { border-top: 1px solid var(--gold); padding-top: 12px; }
+.roles dt { font-weight: 600; }
+.roles dd { margin: 4px 0 0; color: var(--muted); }
 footer { background: var(--navy); color: #e2e6e9; padding-block: 26px; font-size: .9rem; }
 footer a { color: var(--gold-light); }
 @media (max-width: 650px) {
   .wrap { width: calc(100% - 32px); }
-  .grid { grid-template-columns: 1fr; }
+  .grid, .roles { grid-template-columns: 1fr; }
   .nav { flex-wrap: wrap; padding-block: 12px; row-gap: 6px; }
   .nav-links { flex-wrap: wrap; }
   .nav-links a { letter-spacing: .04em; }
@@ -86,14 +99,17 @@ footer a { color: var(--gold-light); }
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="/">Logic | Soul</a><nav class="nav-links" aria-label="Seitennavigation"><a href="#demo">Demo</a><a href="#methoden">Methoden</a><a href="/kontakt/">Erstgespräch anfragen</a></nav></div></header>
+<header><div class="wrap nav"><a class="brand" href="/">Logic | Soul</a><nav class="nav-links" aria-label="Seitennavigation"><a href="#demo">Demo</a><a href="#methoden">Methoden</a><a href="#unternehmen">Für Unternehmen</a></nav></div></header>
 <main>
 <section class="hero" aria-labelledby="headline">
 <div class="wrap hero-inner">
-<p class="kicker">ALMA Business · Für Führungskräfte</p>
-<h1 id="headline">Bereite schwierige Führungsgespräche vor.</h1>
-<p class="lead">Wenn im Meeting Druck entsteht oder Zuständigkeiten offenbleiben, hilft dir ALMA, die Lage zu sortieren. Kläre, was vereinbart wurde, übe deinen Einstieg und halte deinen nächsten Schritt privat fest.</p>
+<p class="kicker">ALMA Business · Logic | Soul</p>
+<h1 id="headline">Klar führen, wenn es schwierig wird.</h1>
+<p class="lead">Bereite ein heikles Gespräch vor, übe den Moment, in dem dein Gegenüber widerspricht, und halte fest, was du danach anders machen willst. ALMA Business verbindet privates Sparring mit konkreten Methoden für deinen Führungsalltag.</p>
+<div class="hero-actions">
 <a class="cta" href="#demo">Führungsfall ausprobieren <span aria-hidden="true">↓</span></a>
+<a class="cta cta-outline" href="/kontakt/">Erstgespräch fürs Unternehmen</a>
+</div>
 </div>
 </section>
 <article class="wrap demo" id="demo" aria-labelledby="case-title">
@@ -115,13 +131,26 @@ footer a { color: var(--gold-light); }
 </div>
 </article>
 <section class="methods" id="methoden" aria-labelledby="methods-title"><div class="wrap">
-<h2 id="methods-title">Methoden für deinen Führungsalltag</h2>
+<h2 id="methods-title">Was du ins nächste Gespräch mitnimmst</h2>
 <div class="grid">
-<article><h3>Meeting-Druck-Check</h3><p>Halte fest, was vereinbart wurde und welche Entscheidung noch offen ist.</p></article>
-<article><h3>Konfliktkompass</h3><p>Sortiere Rollen, Erwartungen, Absprachen und Kapazitäten, bevor du das Gespräch suchst.</p></article>
-<article><h3>Gesprächsübung</h3><p>Probiere einen Einstieg aus und bereite dich auf eine mögliche Reaktion vor.</p></article>
+<article><h3>Meeting-Druck-Check</h3><p>Gehe mit einer konkreten Frage ins nächste Meeting. Halte fest, was vereinbart wurde und welche Entscheidung noch offen ist.</p></article>
+<article><h3>Konfliktkompass</h3><p>Wenn Geschäftsführung und Team Unterschiedliches erwarten, sortiere Rollen und Erwartungen. Entscheide, was du zuerst ansprechen willst.</p></article>
+<article><h3>Gesprächsübung</h3><p>Übe vor einem schwierigen Leistungsgespräch deinen ersten Satz und probiere aus, wie du auf Widerspruch reagierst.</p></article>
 </div>
+<aside class="follow-up" aria-labelledby="follow-up-title">
+<h3 id="follow-up-title">Dein privater Rückblick</h3>
+<p>Halte fest, was du ausprobieren willst. Schau nach dem Gespräch darauf zurück: Was hat funktioniert? Was machst du beim nächsten Mal anders?</p>
+</aside>
 </div></section>
+<section class="wrap company" id="unternehmen" aria-labelledby="company-title">
+<h2 id="company-title">ALMA Business im Unternehmen einführen</h2>
+<p>Im Erstgespräch klären wir, in welchen Führungssituationen ALMA Business euch unterstützen soll, wer mit der Nutzung beginnt und wie die Einführung aussehen kann.</p>
+<dl class="roles">
+<div><dt>Führungskräfte</dt><dd>Nutzen die Methoden und Übungen im persönlichen Führungsbereich und halten dort ihre nächsten Schritte und Rückblicke fest.</dd></div>
+<div><dt>HR und Geschäftsführung</dt><dd>Verwalten Zugänge und Lizenzen im Unternehmensbereich.</dd></div>
+</dl>
+<a class="cta" href="/kontakt/">Erstgespräch anfragen</a>
+</section>
 </main>
 <footer><div class="wrap">ALMA Business · <a href="/">Logic | Soul</a></div></footer>
 <script>
